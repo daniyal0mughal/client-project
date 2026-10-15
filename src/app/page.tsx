@@ -21,7 +21,7 @@ export default function HomePage() {
       </div>
 
       {/* 2. Three Integrated Divisions (Rich Off-White / Contrast in Light Mode) */}
-      <section className="relative pt-6 pb-16 [html.light_&]:bg-[#FAF8F5]">
+      <section className="relative pt-8 pb-16 [html.light_&]:bg-[#FAF8F5]">
         <div className="container">
           <SectionHeading
             eyebrow="Specialist Divisions"

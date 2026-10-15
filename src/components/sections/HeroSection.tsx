@@ -82,12 +82,14 @@ export function HeroSection() {
   const textOpacity = useTransform(smoothProgress, [0, 0.6, 1], [1, 0.7, 0.1]);
 
   return (
-    <section ref={containerRef} className="relative bg-background h-screen w-full overflow-hidden select-none">
-      {/* Full-bleed video background container */}
-      <motion.div
-        style={{ scale: videoScale }}
-        className="absolute inset-0 h-full w-full overflow-hidden"
-      >
+    <section ref={containerRef} className="relative bg-background h-[180vh] select-none">
+      {/* Sticky Fullscreen Frame - Videos cover the entire screen */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
+        {/* Full-bleed video background container */}
+        <motion.div
+          style={{ scale: videoScale }}
+          className="absolute inset-0 h-full w-full overflow-hidden"
+        >
           {HERO_VIDEOS.map((vid, idx) => (
             <div
               key={vid.id}
@@ -130,14 +132,10 @@ export function HeroSection() {
           }}
           className="absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center select-none pointer-events-none"
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 backdrop-blur-md px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white/90 shadow-lg">
-            <span className="h-1.5 w-1.5 rounded-full bg-legacy-red animate-pulse shadow-[0_0_8px_#e1122d]" />
-            Prime Real Estate & Private Capital
-          </div>
           <h1
-            className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white max-w-4xl tracking-tight leading-[1.15] drop-shadow-[0_6px_30px_rgba(0,0,0,0.95)]"
+            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white max-w-5xl tracking-tight leading-[1.1] drop-shadow-[0_6px_30px_rgba(0,0,0,0.95)] font-bold"
             style={{
-              letterSpacing: "-0.025em"
+              letterSpacing: "-0.03em"
             }}
           >
             Your Global Partner in Real Estate & Finance.
@@ -169,6 +167,7 @@ export function HeroSection() {
             <div className="h-6 w-px bg-gradient-to-b from-white/80 to-transparent animate-pulse" />
           </div>
         </motion.div>
+      </div>
     </section>
   );
 }
