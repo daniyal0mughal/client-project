@@ -117,12 +117,18 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
-  font-size: 15px;
+  font-size: 14.5px;
 }
 
 @media (min-width: 768px) {
   html {
-    font-size: 15.5px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 15px;
   }
 }
 
@@ -139,9 +145,9 @@ body {
 
 html.light body {
   background-color: var(--bg-page);
-  background: radial-gradient(circle at 80% 0%, rgba(225, 18, 45, 0.035), transparent 34rem),
-    radial-gradient(circle at 15% 35%, rgba(0, 0, 0, 0.02), transparent 30rem),
-    linear-gradient(180deg, var(--bg-page) 0%, var(--bg-page-alt) 50%, var(--bg-page) 100%);
+  background: radial-gradient(circle at 80% 0%, rgba(225, 18, 45, 0.04), transparent 38rem),
+    radial-gradient(circle at 10% 45%, rgba(225, 18, 45, 0.025), transparent 32rem),
+    linear-gradient(180deg, #FAF8F5 0%, #F5F2EC 40%, #FAF8F5 100%);
   color: var(--text-primary);
 }
 
@@ -233,14 +239,14 @@ html.light ::selection {
 }
 
 .container {
-  width: min(1180px, calc(100% - 40px));
+  width: min(1240px, calc(100% - 48px));
   margin-inline: auto;
 }
 
 .display {
   font-family: var(--font-display), "Playfair Display", Georgia, "Times New Roman", serif;
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .eyebrow {

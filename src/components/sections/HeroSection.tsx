@@ -132,10 +132,14 @@ export function HeroSection() {
           }}
           className="absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center select-none pointer-events-none"
         >
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 backdrop-blur-md px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white/90 shadow-lg">
+            <span className="h-1.5 w-1.5 rounded-full bg-legacy-red animate-pulse shadow-[0_0_8px_#e1122d]" />
+            Prime Real Estate & Private Capital
+          </div>
           <h1
-            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white max-w-5xl tracking-tight leading-[1.1] drop-shadow-[0_6px_30px_rgba(0,0,0,0.95)]"
+            className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white max-w-4xl tracking-tight leading-[1.15] drop-shadow-[0_6px_30px_rgba(0,0,0,0.95)]"
             style={{
-              letterSpacing: "-0.03em"
+              letterSpacing: "-0.025em"
             }}
           >
             Your Global Partner in Real Estate & Finance.

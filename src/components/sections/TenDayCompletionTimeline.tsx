@@ -27,21 +27,21 @@ export function TenDayCompletionTimeline() {
   const Icon = currentStage.icon;
 
   return (
-    <section className="relative py-24 select-none overflow-hidden border-y border-white/10 [html.light_&]:border-[#E4DFD4] bg-[#07070a] [html.light_&]:bg-[#F7F5F2]">
+    <section className="relative py-20 select-none overflow-hidden border-y border-white/10 [html.light_&]:border-[#E4DFD4] bg-[#07070a] [html.light_&]:bg-[#FAF8F5]">
       {/* Background Ambient Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-radial-red opacity-30 [html.light_&]:opacity-15 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-radial-red opacity-30 [html.light_&]:opacity-20 blur-3xl"
       />
 
       <div className="container relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 px-4">
+        <div className="text-center max-w-3xl mx-auto mb-14 px-4">
           <p className="eyebrow mb-2">How it works</p>
-          <h2 className="display text-2xl sm:text-3xl md:text-4xl text-white [html.light_&]:text-[#181818] font-bold leading-tight">
+          <h2 className="display text-2xl sm:text-3xl text-white [html.light_&]:text-[#181818] font-bold leading-tight">
             From first enquiry to ongoing partnership.
           </h2>
-          <p className="mt-4 text-base text-slate-300 [html.light_&]:text-[#4A4844] max-w-2xl mx-auto">
+          <p className="mt-3 text-sm text-slate-300 [html.light_&]:text-[#4A4844] max-w-2xl mx-auto">
             Five clear steps, from first conversation to long-term support.
           </p>
         </div>

@@ -244,6 +244,7 @@ export const divisions = [
   {
     name: "Financial Services",
     shortName: "BSQ Finance",
+    badge: "Debt & Capital Stack",
     href: "/loans",
     icon: Landmark,
     summary:
@@ -259,6 +260,7 @@ export const divisions = [
   {
     name: "Property Transactions",
     shortName: "BSQ Property",
+    badge: "Prime Sourcing & Sales",
     href: "/property",
     icon: Building2,
     summary:
@@ -273,6 +275,7 @@ export const divisions = [
   {
     name: "Asset & Portfolio Management",
     shortName: "BSQ Asset Management",
+    badge: "Lifecycle Stewardship",
     href: "/construction",
     icon: ShieldCheck,
     summary:

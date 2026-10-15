@@ -68,15 +68,18 @@ function ShimmerDivisionCard({
           <div className="grid h-10 w-10 place-items-center rounded-xl border border-legacy-red/40 bg-legacy-red/10 text-legacy-red transition-all duration-300 group-hover:border-legacy-red group-hover:bg-legacy-red group-hover:text-white group-hover:shadow-[0_0_15px_rgba(225,18,45,0.5)]">
             <Icon size={20} />
           </div>
+          <span className="rounded-full border border-legacy-red/20 bg-legacy-red/5 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-legacy-red">
+            {division.badge}
+          </span>
         </div>
-        <h3 className="display text-xl md:text-2xl text-white transition-colors duration-300 group-hover:text-white [html.light_&]:text-[#121316] [html.light_&]:group-hover:text-legacy-red">
+        <h3 className="display text-xl md:text-2xl text-white transition-colors duration-300 group-hover:text-white [html.light_&]:text-[#121316] [html.light_&]:group-hover:text-legacy-red font-semibold">
           {division.name}
         </h3>
         <p className="mt-2 text-xs leading-relaxed text-legacy-muted md:text-sm [html.light_&]:text-[#555d6b]">
           {division.summary}
         </p>
         <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-all duration-300 group-hover:text-legacy-red [html.light_&]:text-[#121316]">
-          Explore <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+          Explore {division.name} <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1 text-legacy-red" />
         </span>
       </div>
     </Link>
