@@ -82,14 +82,12 @@ export function HeroSection() {
   const textOpacity = useTransform(smoothProgress, [0, 0.6, 1], [1, 0.7, 0.1]);
 
   return (
-    <section ref={containerRef} className="relative bg-background h-[180vh] select-none">
-      {/* Sticky Fullscreen Frame - Videos cover the entire screen */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* Full-bleed video background container */}
-        <motion.div
-          style={{ scale: videoScale }}
-          className="absolute inset-0 h-full w-full overflow-hidden"
-        >
+    <section ref={containerRef} className="relative bg-background h-screen w-full overflow-hidden select-none">
+      {/* Full-bleed video background container */}
+      <motion.div
+        style={{ scale: videoScale }}
+        className="absolute inset-0 h-full w-full overflow-hidden"
+      >
           {HERO_VIDEOS.map((vid, idx) => (
             <div
               key={vid.id}
@@ -171,7 +169,6 @@ export function HeroSection() {
             <div className="h-6 w-px bg-gradient-to-b from-white/80 to-transparent animate-pulse" />
           </div>
         </motion.div>
-      </div>
     </section>
   );
 }
