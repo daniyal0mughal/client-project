@@ -9,6 +9,7 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
+  duration?: number;
   direction?: RevealDirection;
   amount?: number;
   blur?: boolean;
@@ -26,6 +27,7 @@ export function Reveal({
   children,
   className,
   delay = 0,
+  duration = 0.7,
   direction = "up",
   amount = 0.14
 }: RevealProps) {
@@ -42,7 +44,7 @@ export function Reveal({
       initial={{ opacity: 0, x: offset.x, y: offset.y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay }}
+      transition={{ duration, ease: [0.22, 1, 0.36, 1], delay }}
     >
       {children}
     </motion.div>

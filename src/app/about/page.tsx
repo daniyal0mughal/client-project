@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { ArrowRight, Building2, CheckCircle2, Globe2, Hammer, HeartHandshake, Landmark, Lightbulb, MapPin, Scale, ShieldCheck, Sparkles, Target, Users, Zap } from "lucide-react";
 import Link from "next/link";
-import { Reveal, RevealGroup, RevealItem } from "@/components/animations/Reveal";
+import { Reveal } from "@/components/animations/Reveal";
 import { TiltCard } from "@/components/animations/TiltCard";
 import { SectionHeading } from "@/components/sections/SectionHeading";
-import { TargetClientsSection } from "@/components/sections/TargetClientsSection";
-import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { ButtonLink } from "@/components/ui/Button";
 import { company, coreValues, divisions, keyDifferentiators, targetClients } from "@/data/company";
 
@@ -75,7 +73,7 @@ export default function AboutPage() {
       <section className="container pb-24">
         {/* Editorial Header */}
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-          <div>
+          <Reveal duration={1.15}>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 [html.light_&]:border-[#D8D3C8] bg-black/40 [html.light_&]:bg-white [html.light_&]:shadow-sm px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/80 [html.light_&]:text-[#222222] backdrop-blur-md">
               <Sparkles size={14} className="text-legacy-red" /> Est. 2015 · London Mayfair HQ
             </div>
@@ -86,10 +84,11 @@ export default function AboutPage() {
             <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-slate-300 [html.light_&]:text-[#555d6b]">
               Headquartered in the heart of London, with established offices and operations across the United Kingdom, Dubai, Oman, Pakistan, Saudi Arabia, Greece, the USA, Spain, Cyprus, and Far East Asia, Berkeley Square Capital delivers seamless cross-border real estate and financial solutions to private clients, investors, developers, and institutions worldwide.
             </p>
-          </div>
+          </Reveal>
 
           {/* High-Impact Glass Aside */}
           <TiltCard className="p-8">
+            <Reveal delay={0.12} duration={1.15}>
             <div className="flex items-center justify-between">
               <span className="eyebrow">Group Charter</span>
               <span className="h-2 w-2 rounded-full bg-legacy-red shadow-[0_0_8px_#e1122d]" />
@@ -104,6 +103,7 @@ export default function AboutPage() {
               <span>•</span>
               <span>Est. 2015</span>
             </div>
+            </Reveal>
           </TiltCard>
         </div>
 
@@ -111,6 +111,7 @@ export default function AboutPage() {
         <div className="mt-20 grid gap-8 lg:grid-cols-2">
           {/* Mission */}
           <TiltCard className="p-8 md:p-10 border-legacy-red/30 bg-gradient-to-br from-[#18080a]/90 via-[#10080a]/90 to-[#080808]/90 [html.light_&]:bg-white [html.light_&]:bg-none [html.light_&]:border-legacy-red/40 [html.light_&]:shadow-md">
+            <Reveal duration={1.15}>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-legacy-red mb-3">
               <Target size={16} />
               <span>Our Mission</span>
@@ -121,10 +122,12 @@ export default function AboutPage() {
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-300 [html.light_&]:text-[#555d6b]">
               {company.mission}
             </p>
+            </Reveal>
           </TiltCard>
 
           {/* Philosophy */}
           <TiltCard className="p-8 md:p-10">
+            <Reveal delay={0.08} duration={1.15}>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/70 [html.light_&]:text-[#706D68] mb-3">
               <HeartHandshake size={16} className="text-legacy-red" />
               <span>Our Business Philosophy</span>
@@ -135,6 +138,7 @@ export default function AboutPage() {
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-300 [html.light_&]:text-[#555d6b]">
               {company.philosophy}
             </p>
+            </Reveal>
           </TiltCard>
         </div>
 
@@ -150,7 +154,8 @@ export default function AboutPage() {
             {coreValues.map((val, idx) => {
               const Icon = val.icon;
               return (
-                <TiltCard key={val.title} className="flex flex-col justify-between p-6">
+                <Reveal key={val.title} delay={idx * 0.07} duration={1.15}>
+                <TiltCard className="flex flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between">
                       <div className="grid h-11 w-11 place-items-center rounded-xl border border-legacy-red/40 bg-legacy-red/10 text-legacy-red">
@@ -162,6 +167,7 @@ export default function AboutPage() {
                     <p className="mt-2.5 text-sm leading-relaxed text-slate-300 [html.light_&]:text-[#555d6b]">{val.description}</p>
                   </div>
                 </TiltCard>
+                </Reveal>
               );
             })}
           </div>
@@ -176,9 +182,9 @@ export default function AboutPage() {
           />
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {globalHubs.map((hub) => (
+            {globalHubs.map((hub, idx) => (
+              <Reveal key={hub.country} delay={idx % 3 * 0.07} duration={1.15}>
               <div
-                key={hub.country}
                 className="rounded-2xl border border-white/10 [html.light_&]:border-[#E4DFD4] bg-white/[0.03] [html.light_&]:bg-white p-6 shadow-lg backdrop-blur-xl transition-all duration-300 hover:border-slate-300/35 hover:bg-white/[0.06] [html.light_&]:shadow-[0_10px_30px_rgba(24,24,24,0.04)]"
               >
                 <div className="flex items-center justify-between">
@@ -191,6 +197,7 @@ export default function AboutPage() {
                 <p className="font-mono text-xs sm:text-sm text-legacy-red font-bold mt-1">{hub.city}</p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-400 [html.light_&]:text-[#555d6b]">{hub.detail}</p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -207,7 +214,8 @@ export default function AboutPage() {
             {divisionDetails.map((division) => {
               const Icon = division.icon;
               return (
-                <TiltCard key={division.name} className="flex h-full flex-col justify-between p-8">
+                <Reveal key={division.name} delay={divisionDetails.indexOf(division) * 0.08} duration={1.15}>
+                <TiltCard className="flex h-full flex-col justify-between p-8">
                   <div>
                     {/* Header */}
                     <div className="flex items-center justify-between">
@@ -262,26 +270,17 @@ export default function AboutPage() {
                     </Link>
                   </div>
                 </TiltCard>
+                </Reveal>
               );
             })}
           </div>
-        </div>
-
-        {/* Primary Target Client Profiles */}
-        <div className="mt-24">
-          <TargetClientsSection />
-        </div>
-
-        {/* Why Choose Us & What Makes BSQ Different */}
-        <div className="mt-8">
-          <WhyChooseUs />
         </div>
 
         {/* Company History & Narrative */}
         <div className="mt-20">
           <TiltCard className="p-8 md:p-12 border-white/20">
             <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-              <div>
+              <Reveal duration={1.15}>
                 <span className="eyebrow">Company History & Proven Heritage</span>
                 <h3 className="display mt-3 text-3xl sm:text-4xl text-white [html.light_&]:text-[#121316] font-bold">
                   Established in 2015 in Mayfair, London.
@@ -292,8 +291,9 @@ export default function AboutPage() {
                 <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-400 [html.light_&]:text-[#706D68]">
                   The company provides fast, flexible, and tailored funding solutions for investors, developers, and private clients, helping them secure opportunities in the UK and selected international markets. Its services cover the entire property investment journey, from sourcing and financing to acquisition and ongoing asset management.
                 </p>
-              </div>
+              </Reveal>
 
+              <Reveal delay={0.1} duration={1.15}>
               <div className="rounded-2xl border border-white/10 [html.light_&]:border-[#E4DFD4] bg-black/60 [html.light_&]:bg-[#FAF8F5] p-6 md:p-8">
                 <p className="text-xs uppercase tracking-widest text-slate-400 [html.light_&]:text-[#666460] font-bold">
                   Group Positioning
@@ -316,12 +316,13 @@ export default function AboutPage() {
                   </div>
                 </div>
               </div>
+              </Reveal>
             </div>
           </TiltCard>
         </div>
 
         {/* Contact CTA */}
-        <div className="mt-12 rounded-3xl border border-legacy-border bg-edge-red p-8 md:p-14 shadow-glow">
+        <Reveal duration={1.15} className="mt-12 rounded-3xl border border-legacy-border bg-edge-red p-8 md:p-14 shadow-glow">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
               <p className="eyebrow mb-2">Speak with our Mayfair Team</p>
@@ -336,7 +337,7 @@ export default function AboutPage() {
               Contact London Office <ArrowRight size={18} />
             </ButtonLink>
           </div>
-        </div>
+        </Reveal>
       </section>
     </main>
   );

@@ -1,107 +1,66 @@
-"use client";
+﻿"use client";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { targetClients } from "@/data/company";
 
 export function TargetClientsSection() {
   return (
-    <section className="relative py-24 select-none overflow-hidden border-t border-white/10 [html.light_&]:border-[#E4DFD4]">
-      {/* Background Architectural Imagery - Vividly visible across the entire section */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-        <Image
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=85"
-          alt="Prime architectural estate interior"
-          fill
-          priority
-          sizes="100vw"
-          quality={90}
-          className="object-cover object-center opacity-85 [html.light_&]:opacity-75 transition-opacity duration-500"
-        />
-        {/* Soft atmospheric scrim: preserves image visibility while ensuring high readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/75 [html.light_&]:from-[#FAF8F5]/85 [html.light_&]:via-[#FAF8F5]/65 [html.light_&]:to-[#FAF8F5]/80" />
-        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FAF8F5] to-transparent [html.dark_&]:from-black pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FAF8F5] to-transparent [html.dark_&]:from-black pointer-events-none" />
-      </div>
-
+    <section className="relative overflow-hidden border-y border-[#C8D5E0] bg-[#EAF0F5] py-20 [html.dark_&]:border-white/10 [html.dark_&]:bg-[#101820] sm:py-24">
       <div className="container relative z-10">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 items-start">
-          {/* Left Column: Authoritative Editorial Statement & Bespoke Advisory Prompt */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="rounded-2xl p-6 sm:p-7 border border-white/10 bg-black/60 [html.light_&]:bg-white/85 [html.light_&]:border-[#E4DFD4] backdrop-blur-md shadow-lg">
-              <p className="eyebrow mb-2">Who We Serve</p>
-              <h2 className="display text-2xl sm:text-3xl text-white [html.light_&]:text-[#181818] font-bold leading-tight tracking-tight">
-                Tailored solutions for discerning property capital.
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <figure className="lg:col-span-5">
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#D4E0E9] lg:aspect-[4/5]">
+              <Image
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=90"
+                alt="Contemporary prime residence framed by mature landscaping"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                quality={95}
+                className="object-cover object-center"
+              />
+            </div>
+            <figcaption className="mt-3 flex items-center justify-between border-t border-[#C4D1DC] pt-3 text-[10px] font-medium uppercase tracking-[.16em] text-[#607487] [html.dark_&]:border-white/15 [html.dark_&]:text-slate-400">
+              <span>Prime property, considered capital</span>
+              <span>01 / 05</span>
+            </figcaption>
+          </figure>
+
+          <div className="lg:col-span-7">
+            <header className="mb-8 max-w-2xl">
+              <p className="eyebrow mb-3 !text-[#39749F] [html.dark_&]:!text-[#78B6DE]">Who We Serve</p>
+              <h2 className="display text-3xl font-semibold leading-tight tracking-tight text-[#172D40] [html.dark_&]:text-white sm:text-4xl">
+                Clear thinking for every kind of property ambition.
               </h2>
-              <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-200 [html.light_&]:text-[#555d6b]">
-                From private family offices and high-net-worth individuals to institutional developers, we engineer capital structures and source prime assets tailored precisely to your mandate.
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#526578] [html.dark_&]:text-slate-300 sm:text-base">
+                We work with private clients, investors and businesses to structure finance and source property around the opportunity in front of them.
               </p>
-            </div>
+            </header>
 
-            {/* Bespoke Advisory Direct Box */}
-            <div className="mt-5 rounded-2xl border border-white/15 bg-black/75 [html.light_&]:bg-white/90 [html.light_&]:border-[#E4DFD4] p-6 shadow-xl backdrop-blur-md">
-              <div className="flex items-center gap-2 text-legacy-red text-xs font-bold uppercase tracking-wider mb-2">
-                <Sparkles size={14} />
-                <span>Bespoke Advisory</span>
-              </div>
-              <h3 className="display text-lg text-white [html.light_&]:text-[#181818] font-semibold">
-                Complex or multi-jurisdictional scenario?
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300 [html.light_&]:text-[#555d6b]">
-                Speak directly with an advisory partner in Mayfair. We structure non-standard liquidity, overseas buyer borrowing, and prime acquisitions with complete discretion.
-              </p>
-              <div className="mt-5">
-                <ButtonLink href="/contact" className="w-full justify-center text-xs font-bold uppercase py-2">
-                  Speak with an Advisory Partner <ArrowRight size={13} className="ml-1" />
-                </ButtonLink>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Editorial Investor Roster with Frosted Glass Panels */}
-          <div className="lg:col-span-7 space-y-4">
-            {targetClients.map((client, idx) => {
-              return (
-                <div
-                  key={client.title}
-                  className="group rounded-2xl border border-white/10 bg-black/60 [html.light_&]:bg-white/85 [html.light_&]:border-[#E4DFD4] [html.light_&]:shadow-sm p-5 sm:p-6 backdrop-blur-md transition-all duration-300 hover:border-legacy-red/40 [html.light_&]:hover:bg-white/95 hover:-translate-y-0.5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs font-bold text-legacy-red">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="display text-lg sm:text-xl text-white [html.light_&]:text-[#181818] font-bold group-hover:text-legacy-red transition-colors">
-                        {client.title}
-                      </h3>
-                    </div>
-                    <span className="rounded-full border border-white/15 bg-white/5 [html.light_&]:border-[#E4DFD4] [html.light_&]:bg-[#FAF8F5] px-3 py-0.5 text-[10px] font-mono font-medium uppercase tracking-wider text-white/70 [html.light_&]:text-[#4A4844]">
-                      {client.badge}
-                    </span>
+            <div className="border-t border-[#C4D1DC] [html.dark_&]:border-white/15">
+              {targetClients.map((client, idx) => (
+                <div key={client.title} className="grid gap-2 border-b border-[#C4D1DC] py-4 [html.dark_&]:border-white/15 sm:grid-cols-[2.5rem_1fr] sm:gap-4 sm:py-5">
+                  <span className="pt-1 font-mono text-[10px] tracking-[.16em] text-[#39749F] [html.dark_&]:text-[#78B6DE]">0{idx + 1}</span>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="display text-lg font-semibold text-[#211F1B] [html.dark_&]:text-white sm:text-xl">{client.title}</h3>
+                    <span className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#39749F] [html.dark_&]:text-[#78B6DE]">{client.badge}</span>
+                    <p className="basis-full text-sm leading-relaxed text-[#526578] [html.dark_&]:text-slate-300">{client.description}</p>
                   </div>
-
-                  <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-200 [html.light_&]:text-[#555d6b] max-w-2xl">
-                    {client.description}
-                  </p>
-
-                  {/* Capabilities Tags */}
-                  {client.capabilities && (
-                    <div className="mt-3.5 flex flex-wrap gap-2">
-                      {client.capabilities.map((cap) => (
-                        <span
-                          key={cap}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] [html.light_&]:border-[#E4DFD4] [html.light_&]:bg-white px-2.5 py-1 text-[11px] text-slate-300 [html.light_&]:text-[#4A4844]"
-                        >
-                          <span className="h-1 w-1 rounded-full bg-legacy-red/80" />
-                          <span>{cap}</span>
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
-              );
-            })}
+              ))}
+            </div>
+
+            <div className="mt-7 flex flex-col gap-3 border-l-2 border-[#39749F] pl-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 [html.dark_&]:border-[#78B6DE]">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#39749F] [html.dark_&]:text-[#78B6DE]">Bespoke advisory</p>
+                <p className="mt-1 text-sm text-[#526578] [html.dark_&]:text-slate-300">Have a complex or cross-border requirement?</p>
+              </div>
+              <ButtonLink href="/contact" className="w-fit text-xs font-bold uppercase">
+                Speak with an adviser <ArrowRight size={13} className="ml-1" />
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </div>
