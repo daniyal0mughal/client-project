@@ -16,7 +16,6 @@ import {
   Sparkles,
   Zap
 } from "lucide-react";
-import { TiltCard } from "@/components/animations/TiltCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { clientJourney } from "@/data/company";
 
@@ -106,29 +105,29 @@ export function TenDayCompletionTimeline() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="h-full"
             >
-              <TiltCard className="flex h-full flex-col justify-between p-8 md:p-10 border-legacy-red/40 bg-gradient-to-br from-[#18080a]/90 via-[#10080a]/90 to-[#080808]/90 [html.light_&]:from-white [html.light_&]:via-white [html.light_&]:to-[#FAF8F5] [html.light_&]:border-[#E4DFD4] [html.light_&]:shadow-lg">
+              <div className="flex h-full flex-col justify-between rounded-2xl p-7 sm:p-9 md:p-10 border border-white/10 bg-[#0d0d12]/95 [html.light_&]:bg-white [html.light_&]:border-[#E4DFD4] [html.light_&]:shadow-xl shadow-2xl">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 [html.light_&]:border-[#E4DFD4] pb-6">
                     <div className="flex items-center gap-4">
-                      <div className="grid h-14 w-14 place-items-center rounded-2xl border border-legacy-red bg-legacy-red/20 text-legacy-red shadow-[0_0_20px_rgba(225,18,45,0.4)]">
-                        <Icon size={28} />
+                      <div className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl border border-legacy-red bg-legacy-red/15 text-legacy-red shadow-[0_0_15px_rgba(225,18,45,0.25)]">
+                        <Icon size={24} />
                       </div>
                       <div>
                         <span className="font-mono text-xs text-legacy-red font-bold uppercase tracking-wider">
                           Stage 0{currentStage.step} of 0{clientJourney.length}
                         </span>
-                        <h3 className="display text-3xl md:text-4xl text-white [html.light_&]:text-[#181818] font-bold mt-0.5">
+                        <h3 className="display text-2xl sm:text-3xl md:text-4xl text-white [html.light_&]:text-[#181818] font-bold mt-0.5">
                           {currentStage.title}
                         </h3>
                       </div>
                     </div>
 
-                    <span className="rounded-full border border-white/20 [html.light_&]:border-[#D8D3C8] bg-white/10 [html.light_&]:bg-[#FAF8F5] px-4 py-2 font-mono text-xs font-bold text-white [html.light_&]:text-[#181818] backdrop-blur-md">
+                    <span className="rounded-full border border-white/15 [html.light_&]:border-[#D8D3C8] bg-white/5 [html.light_&]:bg-[#FAF8F5] px-3.5 py-1.5 font-mono text-xs font-bold text-white [html.light_&]:text-[#181818] backdrop-blur-md">
                       {currentStage.timeframe}
                     </span>
                   </div>
 
-                  <p className="mt-6 text-base md:text-lg leading-relaxed text-slate-200 [html.light_&]:text-[#33312E]">
+                  <p className="mt-6 text-sm sm:text-base md:text-lg leading-relaxed text-slate-200 [html.light_&]:text-[#33312E]">
                     {currentStage.summary}
                   </p>
 
@@ -178,7 +177,7 @@ export function TenDayCompletionTimeline() {
                     Next Stage →
                   </button>
                 </div>
-              </TiltCard>
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>

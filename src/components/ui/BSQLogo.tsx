@@ -81,30 +81,30 @@ export function BSQLogo({
 
   // Horizontal Brand Lockup (Emblem + Precision Typography)
   const emblemSize = {
-    sm: "h-11 sm:h-12",
-    md: "h-13 sm:h-14 lg:h-[3.75rem]",
-    lg: "h-16 sm:h-18 lg:h-20",
-    xl: "h-20 sm:h-24 lg:h-28",
+    sm: "h-8 sm:h-9",
+    md: "h-10 sm:h-11 lg:h-12",
+    lg: "h-14 sm:h-16 lg:h-18",
+    xl: "h-18 sm:h-20 lg:h-24",
   }[size];
 
   const titleSize = {
-    sm: "text-sm sm:text-base tracking-[0.16em]",
-    md: "text-base sm:text-lg lg:text-[1.18rem] tracking-[0.18em]",
-    lg: "text-lg sm:text-xl lg:text-2xl tracking-[0.2em]",
-    xl: "text-xl sm:text-2xl lg:text-3xl tracking-[0.22em]",
+    sm: "text-xs sm:text-sm tracking-[0.14em]",
+    md: "text-sm sm:text-base lg:text-[1.05rem] tracking-[0.16em]",
+    lg: "text-base sm:text-lg lg:text-xl tracking-[0.18em]",
+    xl: "text-lg sm:text-xl lg:text-2xl tracking-[0.2em]",
   }[size];
 
   const subtitleSize = {
-    sm: "text-[10px] sm:text-[11px] tracking-[0.28em]",
-    md: "text-[11px] sm:text-xs tracking-[0.3em]",
-    lg: "text-xs sm:text-sm tracking-[0.32em]",
-    xl: "text-sm sm:text-base tracking-[0.34em]",
+    sm: "text-[8px] sm:text-[9px] tracking-[0.22em]",
+    md: "text-[9px] sm:text-[10px] tracking-[0.26em]",
+    lg: "text-[10px] sm:text-xs tracking-[0.28em]",
+    xl: "text-xs sm:text-sm tracking-[0.3em]",
   }[size];
 
   return (
     <div
       suppressHydrationWarning
-      className={cn("group flex items-center gap-3.5 sm:gap-4 select-none shrink-0", className)}
+      className={cn("group flex items-center gap-2.5 sm:gap-3 select-none shrink-0", className)}
     >
       <div
         suppressHydrationWarning

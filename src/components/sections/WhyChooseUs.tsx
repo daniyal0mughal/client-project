@@ -1,11 +1,8 @@
 "use client";
 
-import { TiltCard } from "@/components/animations/TiltCard";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { keyDifferentiators } from "@/data/company";
 
-// The other differentiators (flexible financing, bespoke engineering, client-centric)
-// restate the same "tailored" point, so the home page shows four distinct ones.
 const homeDifferentiators = [
   "Fast, Responsive Decision-Making",
   "International Reach",
@@ -17,13 +14,7 @@ export function WhyChooseUs() {
   const differentiators = keyDifferentiators.filter((diff) => homeDifferentiators.includes(diff.title));
 
   return (
-    <section className="relative py-20 select-none [html.light_&]:bg-[#ECE7DE]/50 overflow-hidden">
-      {/* Subtle Warm Gradient Accent */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-red-600/5 blur-3xl -z-10"
-      />
-
+    <section className="relative py-24 select-none [html.light_&]:bg-[#ECE7DE]/50 overflow-hidden">
       <div className="container">
         <SectionHeading
           eyebrow="The Berkeley Square Difference"
@@ -31,28 +22,34 @@ export function WhyChooseUs() {
           description="A full-service property partner, from sourcing and funding to day-to-day asset management."
         />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {/* Institutional Pillar Band (Clean architectural columns, no repetitive cards) */}
+        <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/10 [html.light_&]:divide-[#DDD8CE] border-y border-white/10 [html.light_&]:border-[#DDD8CE]">
           {differentiators.map((diff, index) => {
             const Icon = diff.icon;
             return (
-              <TiltCard key={diff.title} className="flex h-full flex-col justify-between p-6 [html.light_&]:bg-white [html.light_&]:border-[#DDD8CE] [html.light_&]:shadow-[0_8px_25px_rgba(0,0,0,0.03)]">
+              <div
+                key={diff.title}
+                className="group p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 hover:bg-white/[0.02] [html.light_&]:hover:bg-white/50"
+              >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <div className="grid h-11 w-11 place-items-center rounded-xl border border-legacy-red/40 bg-legacy-red/10 text-legacy-red transition-all duration-300 group-hover:bg-legacy-red group-hover:text-white group-hover:shadow-[0_0_20px_rgba(225,18,45,0.4)]">
-                      <Icon size={20} />
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="font-mono text-xs font-bold text-legacy-red tracking-widest">
+                      0{index + 1}
+                    </span>
+                    <div className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition-colors duration-300 group-hover:border-legacy-red/40 group-hover:bg-legacy-red/10 group-hover:text-legacy-red [html.light_&]:border-[#DDD8CE] [html.light_&]:bg-white [html.light_&]:text-[#181818]">
+                      <Icon size={15} />
                     </div>
-                    <span className="font-mono text-xs text-white/40 font-bold [html.light_&]:text-legacy-red">0{index + 1}</span>
                   </div>
 
-                  <h3 className="display mt-5 text-lg text-white font-bold leading-snug [html.light_&]:text-[#121316]">
+                  <h3 className="display text-lg sm:text-xl text-white font-bold leading-snug group-hover:text-white [html.light_&]:text-[#181818]">
                     {diff.title}
                   </h3>
 
-                  <p className="mt-2.5 text-xs leading-relaxed text-slate-300 md:text-sm [html.light_&]:text-[#555d6b]">
+                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-300 [html.light_&]:text-[#555d6b]">
                     {diff.description}
                   </p>
                 </div>
-              </TiltCard>
+              </div>
             );
           })}
         </div>
