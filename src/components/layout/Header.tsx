@@ -108,7 +108,7 @@ export function Header() {
             <ButtonLink
               href="/appointment"
               variant="secondary"
-              className="min-h-7.5 px-3 py-1 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap [html.light_&]:border-[#E4DFD4] [html.light_&]:bg-[#ECE7DE] [html.light_&]:text-[#181818] [html.light_&]:shadow-sm [html.light_&]:hover:bg-[#E4DFD4]"
+              className="min-h-7.5 px-3 py-1 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-none [html.light_&]:bg-[#ECE7DE] [html.light_&]:text-[#181818] [html.light_&]:shadow-[0_4px_12px_rgba(24,24,24,0.08)] [html.light_&]:hover:bg-[#E4DFD4]"
             >
               APPOINTMENT <CalendarCheck size={11} />
             </ButtonLink>
@@ -183,7 +183,7 @@ export function Header() {
                   <ButtonLink
                     href="/appointment"
                     variant="secondary"
-                    className="w-full justify-center text-[11px] font-bold uppercase [html.light_&]:border-[#E4DFD4] [html.light_&]:bg-[#ECE7DE] [html.light_&]:text-[#181818] [html.light_&]:hover:bg-[#E4DFD4]"
+                    className="w-full justify-center text-[11px] font-bold uppercase [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-none [html.light_&]:bg-[#ECE7DE] [html.light_&]:text-[#181818] [html.light_&]:shadow-[0_4px_12px_rgba(24,24,24,0.08)] [html.light_&]:hover:bg-[#E4DFD4]"
                     onClick={() => setOpen(false)}
                   >
                     Book Appointment <CalendarCheck size={13} />
