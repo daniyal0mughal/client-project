@@ -331,6 +331,54 @@ html.light .glass {
   transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease, background 0.4s ease;
 }
 
+.finance-calculator-texture {
+  opacity: .3;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .16) .75px, transparent .9px),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 9px);
+  background-size: 16px 16px, auto;
+  mask-image: linear-gradient(135deg, black, transparent 88%);
+}
+
+.finance-calculator-panel {
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(225, 18, 45, .15), transparent 42%),
+    radial-gradient(ellipse at 94% 100%, rgba(112, 0, 13, .1), transparent 34%);
+}
+
+.finance-calculator-panel .range-fill {
+  background: linear-gradient(90deg, #70000d, #e1122d);
+}
+
+.finance-calculator-panel .range-input::-webkit-slider-thumb {
+  background: #e1122d;
+  box-shadow: 0 0 0 4px rgba(225, 18, 45, .2), 0 8px 20px rgba(0, 0, 0, .28);
+}
+
+.finance-calculator-panel .range-input::-moz-range-thumb {
+  background: #e1122d;
+  box-shadow: 0 0 0 4px rgba(225, 18, 45, .2), 0 8px 20px rgba(0, 0, 0, .28);
+}
+
+html.light .finance-calculator-texture {
+  opacity: .38;
+  background-image:
+    radial-gradient(circle, rgba(35, 59, 78, .13) .75px, transparent .9px),
+    repeating-linear-gradient(135deg, rgba(35, 59, 78, .035) 0 1px, transparent 1px 9px);
+}
+
+html.light .finance-calculator-panel {
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(225, 18, 45, .1), transparent 44%),
+    radial-gradient(ellipse at 94% 100%, rgba(112, 0, 13, .055), transparent 34%);
+}
+
+html.light .finance-calculator-panel .range-input::-webkit-slider-thumb,
+html.light .finance-calculator-panel .range-input::-moz-range-thumb {
+  border-color: rgba(255, 255, 255, .95);
+  box-shadow: 0 0 0 4px rgba(225, 18, 45, .16), 0 8px 20px rgba(0, 0, 0, .16);
+}
+
 html.light .surface {
   border: 1px solid var(--border-default);
   box-shadow: var(--shadow-surface);

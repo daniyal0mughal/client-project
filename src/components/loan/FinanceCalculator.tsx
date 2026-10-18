@@ -118,7 +118,9 @@ export function FinanceCalculator() {
   }, [loan, value, term]);
 
   return (
-    <Reveal className="surface bg-legacy-panel p-6 md:p-8 [html.light_&]:bg-white [html.light_&]:border-[#E4DFD4] [html.light_&]:shadow-[0_10px_30px_rgba(24,24,24,0.04)]">
+    <Reveal className="surface finance-calculator-panel bg-legacy-panel p-6 md:p-8 [html.light_&]:bg-white [html.light_&]:border-[#E4DFD4] [html.light_&]:shadow-[0_10px_30px_rgba(24,24,24,0.04)]">
+      <div aria-hidden="true" className="finance-calculator-texture pointer-events-none absolute inset-0" />
+      <div className="relative z-10">
       <p className="eyebrow">Indicative calculator</p>
       <h2 className="display mt-3 text-2xl md:text-3xl font-bold text-white [html.light_&]:text-[#121316]">Start with the numbers.</h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-legacy-muted [html.light_&]:text-[#555d6b]">
@@ -167,7 +169,7 @@ export function FinanceCalculator() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/15 bg-white/[.04] p-6 md:p-7 [html.light_&]:border-[#E4DFD4] [html.light_&]:bg-[#FAF8F5]">
+        <div className="rounded-xl border border-legacy-red/20 bg-legacy-red/[.06] p-6 md:p-7 [html.light_&]:border-legacy-red/20 [html.light_&]:bg-legacy-red/[.04]">
           <p className="text-sm text-white/60 [html.light_&]:text-[#555d6b] font-medium">Indicative loan-to-value</p>
           <div className="mt-4">
             <LtvRing ltv={displayedLtv} />
@@ -249,6 +251,7 @@ export function FinanceCalculator() {
             )}
           </div>
         </div>
+      </div>
       </div>
     </Reveal>
   );
