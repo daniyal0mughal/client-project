@@ -1,13 +1,31 @@
 "use client";
 
 import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { targetClients } from "@/data/company";
 
 export function TargetClientsSection() {
   return (
-    <section className="py-20 select-none [html.light_&]:bg-[#F7F5F2] border-t border-white/10 [html.light_&]:border-[#E4DFD4]">
-      <div className="container">
+    <section className="relative py-24 select-none overflow-hidden border-t border-white/10 [html.light_&]:border-[#E4DFD4]">
+      {/* Background Architectural Imagery with Cinematic Theme Overlay */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+        <Image
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=85"
+          alt="Prime architectural estate interior"
+          fill
+          priority={false}
+          sizes="100vw"
+          quality={85}
+          className="object-cover object-center filter saturate-[0.8] scale-105"
+        />
+        {/* Dual-theme luxury ambient overlays for guaranteed text contrast */}
+        <div className="absolute inset-0 bg-[#07070a]/90 [html.light_&]:bg-[#F7F5F2]/92 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07070a] via-[#07070a]/80 to-transparent [html.light_&]:from-[#F7F5F2] [html.light_&]:via-[#F7F5F2]/85 [html.light_&]:to-[#F7F5F2]/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 [html.light_&]:from-[#F7F5F2]/50 [html.light_&]:via-transparent [html.light_&]:to-[#F7F5F2]/80" />
+      </div>
+
+      <div className="container relative z-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14 items-start">
           {/* Left Column: Authoritative Editorial Statement & Bespoke Advisory Prompt */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
@@ -20,7 +38,7 @@ export function TargetClientsSection() {
             </p>
 
             {/* Bespoke Advisory Direct Box */}
-            <div className="mt-8 rounded-2xl border border-white/10 bg-[#0d0d12]/90 [html.light_&]:bg-white [html.light_&]:border-[#E4DFD4] p-6 shadow-xl [html.light_&]:shadow-[0_12px_30px_rgba(24,24,24,0.04)]">
+            <div className="mt-8 rounded-2xl border border-white/15 bg-[#0d0d12]/80 backdrop-blur-xl [html.light_&]:bg-white/90 [html.light_&]:border-[#E4DFD4] p-6 shadow-xl [html.light_&]:shadow-[0_12px_30px_rgba(24,24,24,0.04)]">
               <div className="flex items-center gap-2 text-legacy-red text-xs font-bold uppercase tracking-wider mb-2">
                 <Sparkles size={14} />
                 <span>Bespoke Advisory</span>
