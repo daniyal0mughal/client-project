@@ -50,14 +50,14 @@ export function HomeDifferentiators() {
                 </div>
 
                 {/* Bottom Overlay Card */}
-                <div className="absolute inset-x-4 bottom-4 z-10 rounded-2xl border border-white/20 bg-white/95 p-4.5 backdrop-blur-md shadow-lg text-[#171717]">
+                <div className="absolute inset-x-4 bottom-4 z-10 rounded-2xl border border-white/30 bg-white/95 p-5 sm:p-6 backdrop-blur-md shadow-lg text-[#171717]">
                   <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#781F32]">
                     Bespoke Advisory
                   </p>
-                  <p className="mt-1 font-display text-base font-semibold">
+                  <p className="mt-1 font-display text-base sm:text-lg font-semibold leading-snug">
                     Fast. Trusted. Bespoke.
                   </p>
-                  <p className="mt-1 text-xs text-[#555555]">
+                  <p className="mt-1 text-xs text-[#555555] leading-relaxed">
                     Combining market insight with disciplined capital structuring.
                   </p>
                 </div>

@@ -144,7 +144,7 @@ export function Footer() {
           </div>
 
           {/* Global Footprint Hubs Badge */}
-          <div className="mt-8 rounded-2xl border border-[#E8E5DF] bg-white p-4.5 text-xs text-[#555555] shadow-sm [html.dark_&]:border-white/10 [html.dark_&]:bg-white/[0.04] [html.dark_&]:text-slate-300">
+          <div className="mt-8 rounded-2xl border border-[#E8E5DF] bg-white p-5 text-xs text-[#555555] shadow-sm [html.dark_&]:border-white/10 [html.dark_&]:bg-white/[0.04] [html.dark_&]:text-slate-300">
             <div className="flex items-center gap-2 text-[#171717] [html.dark_&]:text-white font-bold uppercase tracking-wider mb-2.5">
               <Globe2 size={14} className="text-[#781F32]" />
               <span>Global Footprint</span>

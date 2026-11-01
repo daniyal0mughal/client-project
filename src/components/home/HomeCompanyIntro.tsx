@@ -78,7 +78,7 @@ export function HomeCompanyIntro() {
               </div>
 
               {/* Bottom Inset Architectural Credentials Card */}
-              <div className="absolute inset-x-4 bottom-4 z-10 rounded-2xl border border-white/20 bg-white/95 p-4.5 backdrop-blur-md shadow-lg text-[#171717]">
+              <div className="absolute inset-x-4 bottom-4 z-10 rounded-2xl border border-white/30 bg-white/95 p-5 sm:p-6 backdrop-blur-md shadow-lg text-[#171717]">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#781F32]">
                     Mayfair Headquarters

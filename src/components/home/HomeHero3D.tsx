@@ -208,29 +208,8 @@ export function HomeHero3D() {
           </a>
         </motion.div>
 
-        {/* 3. Bottom Interactive Video Switcher & Scroll Cue */}
-        <div className="absolute bottom-8 flex flex-col items-center gap-3 text-white/80 pointer-events-auto">
-          {/* Interactive Video Switcher Dots */}
-          <div className="flex items-center gap-2 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 shadow-lg">
-            <span className="font-mono text-[9px] uppercase tracking-widest text-[#B69A70] pr-1">
-              Reel:
-            </span>
-            {HERO_VIDEOS.map((vid, idx) => (
-              <button
-                key={vid.id}
-                type="button"
-                onClick={() => setActiveVideoIndex(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === activeVideoIndex
-                    ? "w-7 bg-[#781F32] shadow-[0_0_10px_#781F32]"
-                    : "w-2 bg-white/40 hover:bg-white/80"
-                }`}
-                title={vid.label}
-                aria-label={`Switch to: ${vid.label}`}
-              />
-            ))}
-          </div>
-
+        {/* 3. Bottom Scroll Cue */}
+        <div className="absolute bottom-8 flex flex-col items-center gap-2.5 text-white/80 pointer-events-none">
           <span className="text-[10px] tracking-[0.3em] uppercase font-mono text-white/70">
             Scroll to explore
           </span>
