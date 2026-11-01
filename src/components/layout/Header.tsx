@@ -63,8 +63,8 @@ export function Header() {
             className={cn(
               "pointer-events-none absolute inset-0 -z-10 rounded-full backdrop-blur-xl transition-all duration-300",
               isLight
-                ? "border border-[#E4DFD4] bg-[#F7F5F2]/95 shadow-[0_10px_30px_rgba(24,24,24,0.04),0_0_15px_rgba(225,18,45,0.04)]"
-                : "border border-white/15 bg-black/85 shadow-[0_10px_30px_rgba(0,0,0,0.5),0_0_20px_rgba(225,18,45,0.08)]"
+                ? "border border-[#E8E5DF] bg-[#F7F6F2]/95 shadow-[0_10px_30px_rgba(23,23,23,0.05)]"
+                : "border border-white/15 bg-black/85 shadow-[0_10px_30px_rgba(0,0,0,0.5),0_0_20px_rgba(120,31,50,0.15)]"
             )}
           />
 
@@ -83,7 +83,7 @@ export function Header() {
             className={cn(
               "hidden items-center gap-0.5 xl:gap-1 rounded-full p-1 backdrop-blur-md lg:flex shrink border transition-colors",
               isLight
-                ? "border-[#E4DFD4] bg-[#ECE7DE]/75"
+                ? "border-[#E8E5DF] bg-white/70"
                 : "border-white/[0.08] bg-white/[0.03]"
             )}
             suppressHydrationWarning
@@ -98,8 +98,8 @@ export function Header() {
                   className={cn(
                     "focus-ring relative rounded-full px-2.5 xl:px-3 py-1 text-[11px] xl:text-xs font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap",
                     isActive
-                      ? isLight ? "text-[#181818]" : "text-white"
-                      : isLight ? "text-[#4A4844] hover:text-[#181818]" : "text-white/70 hover:text-white"
+                      ? isLight ? "text-[#781F32]" : "text-white"
+                      : isLight ? "text-[#555555] hover:text-[#171717]" : "text-white/70 hover:text-white"
                   )}
                 >
                   {isActive && (
@@ -108,7 +108,7 @@ export function Header() {
                       className={cn(
                         "absolute inset-0 rounded-full border transition-all",
                         isLight
-                          ? "border-legacy-red/30 bg-legacy-red/10 shadow-[0_0_6px_rgba(225,18,45,0.1)]"
+                          ? "border-[#781F32]/25 bg-[#781F32]/10 shadow-[0_0_8px_rgba(120,31,50,0.1)]"
                           : "border-legacy-red/40 bg-legacy-red/20 shadow-[0_0_10px_rgba(225,18,45,0.25)]"
                       )}
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
@@ -128,17 +128,22 @@ export function Header() {
               className={cn(
                 "min-h-7.5 px-3 py-1 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap",
                 isLight
-                  ? "!border-[#D8D2C8] !bg-none !bg-[#ECE7DE] !text-[#181818] shadow-[0_4px_12px_rgba(24,24,24,0.08)] hover:!bg-[#E4DFD4]"
+                  ? "!border-[#E8E5DF] !bg-none !bg-white !text-[#171717] shadow-[0_2px_8px_rgba(23,23,23,0.04)] hover:!border-[#B69A70] hover:!bg-[#F7F6F2]"
                   : ""
               )}
             >
-              APPOINTMENT <CalendarCheck size={11} />
+              APPOINTMENT <CalendarCheck size={11} className={isLight ? "text-[#B69A70]" : ""} />
             </ButtonLink>
             <ButtonLink
-              href="/loan-application"
-              className="min-h-7.5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shadow-[0_0_12px_rgba(225,18,45,0.35)]"
+              href="/contact"
+              className={cn(
+                "min-h-7.5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shadow-md",
+                isLight
+                  ? "!bg-[#781F32] !border-[#781F32] !text-white hover:!bg-[#601726]"
+                  : ""
+              )}
             >
-              GET FUNDED <ArrowUpRight size={11} />
+              ENQUIRE <ArrowUpRight size={11} />
             </ButtonLink>
           </div>
 
@@ -149,7 +154,7 @@ export function Header() {
               className={cn(
                 "focus-ring inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-all duration-200 active:scale-95",
                 isLight
-                  ? "bg-white text-[#181818] border-[#E4DFD4] shadow-sm hover:bg-[#FAF8F5]"
+                  ? "bg-white text-[#171717] border-[#E8E5DF] shadow-sm hover:bg-[#F7F6F2]"
                   : "bg-white/10 text-white border-white/20 hover:bg-white/20"
               )}
               onClick={() => setOpen((value) => !value)}
@@ -157,9 +162,9 @@ export function Header() {
               aria-expanded={open}
             >
               {open ? (
-                <X size={16} className={isLight ? "text-[#181818]" : "text-white"} />
+                <X size={16} className={isLight ? "text-[#171717]" : "text-white"} />
               ) : (
-                <Menu size={16} className={isLight ? "text-[#181818]" : "text-white"} />
+                <Menu size={16} className={isLight ? "text-[#171717]" : "text-white"} />
               )}
             </button>
           </div>
@@ -179,7 +184,7 @@ export function Header() {
               onClick={() => setOpen(false)}
               className={cn(
                 "fixed inset-0 z-40 backdrop-blur-sm lg:hidden",
-                isLight ? "bg-black/35" : "bg-black/65"
+                isLight ? "bg-black/30" : "bg-black/65"
               )}
               aria-hidden="true"
             />
@@ -193,7 +198,7 @@ export function Header() {
               className={cn(
                 "fixed inset-x-3 top-14 sm:top-16 z-50 max-w-md mx-auto rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-2xl lg:hidden overflow-y-auto max-h-[calc(100vh-4.5rem)] border",
                 isLight
-                  ? "bg-[#FAF8F5]/98 border-[#E4DFD4] shadow-[0_20px_50px_rgba(24,24,24,0.12)] text-[#181818]"
+                  ? "bg-[#F7F6F2]/98 border-[#E8E5DF] shadow-[0_20px_50px_rgba(23,23,23,0.12)] text-[#171717]"
                   : "bg-black/95 border-white/20 text-white"
               )}
             >
@@ -208,8 +213,8 @@ export function Header() {
                         "focus-ring flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold tracking-wide transition-colors",
                         isLight
                           ? isActive
-                            ? "bg-legacy-red/10 text-[#181818]"
-                            : "text-[#4A4844] hover:bg-[#ECE7DE]/60 hover:text-[#181818]"
+                            ? "bg-[#781F32]/10 text-[#781F32]"
+                            : "text-[#555555] hover:bg-white/80 hover:text-[#171717]"
                           : isActive
                             ? "bg-legacy-red/20 text-white"
                             : "text-white/80 hover:bg-white/5"
@@ -217,48 +222,53 @@ export function Header() {
                       onClick={() => setOpen(false)}
                     >
                       <span>{item.label}</span>
-                      {isActive && <Sparkles size={13} className="text-legacy-red" />}
+                      {isActive && <Sparkles size={13} className={isLight ? "text-[#781F32]" : "text-legacy-red"} />}
                     </Link>
                   );
                 })}
 
-                <div className={cn("mt-2.5 grid gap-2 border-t pt-3", isLight ? "border-[#E4DFD4]" : "border-white/10")}>
+                <div className={cn("mt-2.5 grid gap-2 border-t pt-3", isLight ? "border-[#E8E5DF]" : "border-white/10")}>
                   <ButtonLink
                     href="/appointment"
                     variant="secondary"
                     className={cn(
                       "w-full justify-center text-[11px] font-bold uppercase",
                       isLight
-                        ? "!border-[#D8D2C8] !bg-none !bg-[#ECE7DE] !text-[#181818] shadow-[0_4px_12px_rgba(24,24,24,0.08)] hover:!bg-[#E4DFD4]"
+                        ? "!border-[#E8E5DF] !bg-none !bg-white !text-[#171717] shadow-sm hover:!bg-[#F7F6F2]"
                         : ""
                     )}
                     onClick={() => setOpen(false)}
                   >
-                    Book Appointment <CalendarCheck size={13} />
+                    Book Appointment <CalendarCheck size={13} className={isLight ? "text-[#B69A70]" : ""} />
                   </ButtonLink>
                   <ButtonLink
-                    href="/loan-application"
-                    className="w-full justify-center text-[11px] font-bold uppercase shadow-[0_0_12px_rgba(225,18,45,0.35)]"
+                    href="/contact"
+                    className={cn(
+                      "w-full justify-center text-[11px] font-bold uppercase shadow-md",
+                      isLight
+                        ? "!bg-[#781F32] !border-[#781F32] !text-white hover:!bg-[#601726]"
+                        : ""
+                    )}
                     onClick={() => setOpen(false)}
                   >
-                    Get Funded <ArrowUpRight size={13} />
+                    Enquire With Adviser <ArrowUpRight size={13} />
                   </ButtonLink>
                 </div>
 
                 {/* Direct Mayfair Concierge Contacts in Mobile Drawer */}
-                <div className={cn("mt-3 pt-3 border-t flex items-center justify-between text-[10px]", isLight ? "border-[#E4DFD4] text-[#666460]" : "border-white/10 text-white/50")}>
+                <div className={cn("mt-3 pt-3 border-t flex items-center justify-between text-[10px]", isLight ? "border-[#E8E5DF] text-[#777777]" : "border-white/10 text-white/50")}>
                   <a
                     href="tel:+447930472993"
-                    className={cn("flex items-center gap-1.5 transition-colors", isLight ? "hover:text-[#181818]" : "hover:text-white")}
+                    className={cn("flex items-center gap-1.5 transition-colors", isLight ? "hover:text-[#781F32]" : "hover:text-white")}
                   >
-                    <Phone size={11} className="text-legacy-red" />
+                    <Phone size={11} className={isLight ? "text-[#781F32]" : "text-legacy-red"} />
                     <span>+44 7930 472993</span>
                   </a>
                   <a
                     href="mailto:Info@bsqcap.com"
-                    className={cn("flex items-center gap-1.5 transition-colors", isLight ? "hover:text-[#181818]" : "hover:text-white")}
+                    className={cn("flex items-center gap-1.5 transition-colors", isLight ? "hover:text-[#781F32]" : "hover:text-white")}
                   >
-                    <Mail size={11} className="text-legacy-red" />
+                    <Mail size={11} className={isLight ? "text-[#781F32]" : "text-legacy-red"} />
                     <span>Mayfair HQ</span>
                   </a>
                 </div>
