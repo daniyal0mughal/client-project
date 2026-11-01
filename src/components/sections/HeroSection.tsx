@@ -3,31 +3,31 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
-// Premium property interior & exterior videos
+// Premium daylight luxury property exterior & architectural videos
 const HERO_VIDEOS = [
   {
-    id: "interior-grand-living",
-    label: "Grand Estate Living Room (Interior)",
-    url: "https://assets.mixkit.co/videos/39177/39177-720.mp4",
+    id: "exterior-modern-villa",
+    label: "Modern Coastal Villa (Daylight Exterior)",
+    url: "https://assets.mixkit.co/videos/27543/27543-720.mp4",
+    poster: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85"
+  },
+  {
+    id: "exterior-sunlit-estate",
+    label: "Sunlit Grand Villa & Private Grounds (Exterior)",
+    url: "https://assets.mixkit.co/videos/47286/47286-720.mp4",
+    poster: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=2000&q=85"
+  },
+  {
+    id: "exterior-manor-drone",
+    label: "Prime Architectural Manor Estate (Daylight Aerial)",
+    url: "https://assets.mixkit.co/videos/8603/8603-720.mp4",
     poster: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
   },
   {
-    id: "exterior-modern-villa",
-    label: "Modern Coastal Villa (Exterior)",
-    url: "https://assets.mixkit.co/videos/27543/27543-720.mp4",
-    poster: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2000&q=85"
-  },
-  {
-    id: "interior-penthouse-suite",
-    label: "Luxury Penthouse Suite (Interior)",
-    url: "https://assets.mixkit.co/videos/4196/4196-720.mp4",
-    poster: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85"
-  },
-  {
-    id: "exterior-aerial-estate",
-    label: "Prime Architectural Estates Drone (Exterior)",
-    url: "https://assets.mixkit.co/videos/48394/48394-720.mp4",
-    poster: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85"
+    id: "exterior-heritage-residences",
+    label: "European Prime Heritage Residences (Daylight)",
+    url: "https://assets.mixkit.co/videos/4352/4352-720.mp4",
+    poster: "https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=2000&q=85"
   }
 ];
 
@@ -112,12 +112,12 @@ export function HeroSection() {
           </div>
         ))}
 
-        {/* Luxury Vignette & Contrast Overlay */}
+        {/* Lighter, Luminous Luxury Daylight Overlay */}
         <div
           className="absolute inset-0 z-20 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.45) 100%), radial-gradient(ellipse 90% 70% at 50% 50%, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.6) 100%)"
+              "linear-gradient(to top, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.12) 50%, rgba(0,0,0,0.28) 100%), radial-gradient(ellipse 95% 85% at 50% 50%, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.38) 100%)"
           }}
         />
       </motion.div>
@@ -131,7 +131,7 @@ export function HeroSection() {
         className="absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center select-none pointer-events-none"
       >
         <h1
-          className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white max-w-5xl tracking-tight leading-[1.1] drop-shadow-[0_6px_30px_rgba(0,0,0,0.95)] font-bold"
+          className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white max-w-5xl tracking-tight leading-[1.1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] font-bold"
           style={{
             letterSpacing: "-0.03em"
           }}
@@ -142,7 +142,7 @@ export function HeroSection() {
         {/* Minimal John Taylor Scroll Cue & Interactive Video Pagination Dots */}
         <div className="absolute bottom-8 flex flex-col items-center gap-3 text-white/80 pointer-events-auto">
           {/* Interactive Video Switcher Dots */}
-          <div className="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 shadow-lg">
+          <div className="flex items-center gap-2 bg-black/30 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 shadow-lg">
             {HERO_VIDEOS.map((vid, idx) => (
               <button
                 key={vid.id}
@@ -151,7 +151,7 @@ export function HeroSection() {
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   idx === activeVideoIndex
                     ? "w-7 bg-legacy-red shadow-[0_0_10px_#e1122d]"
-                    : "w-1.5 bg-white/40 hover:bg-white/80"
+                    : "w-1.5 bg-white/50 hover:bg-white/90"
                 }`}
                 title={vid.label}
                 aria-label={`Switch to: ${vid.label}`}
@@ -159,10 +159,10 @@ export function HeroSection() {
             ))}
           </div>
 
-          <span className="text-[10px] tracking-[0.3em] uppercase font-mono text-white/60">
+          <span className="text-[10px] tracking-[0.3em] uppercase font-mono text-white/70">
             Scroll to explore
           </span>
-          <div className="h-6 w-px bg-gradient-to-b from-white/80 to-transparent animate-pulse" />
+          <div className="h-6 w-px bg-gradient-to-b from-white/90 to-transparent animate-pulse" />
         </div>
       </motion.div>
     </section>
